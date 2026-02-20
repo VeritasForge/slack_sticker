@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/db/*.db
+data/stickers/*
+!data/stickers/.gitkeep
+!data/db/.gitkeep
+.env
+*.log
+coverage/
