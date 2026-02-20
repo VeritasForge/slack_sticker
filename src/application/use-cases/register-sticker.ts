@@ -34,16 +34,20 @@ export class RegisterStickerUseCase {
 
     const filePath = this.storage.save(input.name, input.buffer, input.mimeType);
 
-    const sticker = Sticker.create({
-      name: stickerName,
-      filePath,
-      mimeType: input.mimeType,
-      fileSize: input.fileSize,
-      createdBy: input.createdBy,
-    });
+    try {
+      const sticker = Sticker.create({
+        name: stickerName,
+        filePath,
+        mimeType: input.mimeType,
+        fileSize: input.fileSize,
+        createdBy: input.createdBy,
+      });
 
-    const saved = this.repository.save(sticker);
-
-    return { id: saved.id!, name: saved.name.value };
+      const saved = this.repository.save(sticker);
+      return { id: saved.id!, name: saved.name.value };
+    } catch (error) {
+      this.storage.delete(filePath);
+      throw error;
+    }
   }
 }

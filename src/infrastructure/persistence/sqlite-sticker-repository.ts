@@ -82,9 +82,10 @@ export class SQLiteStickerRepository implements IStickerRepository {
   }
 
   searchByName(query: string): Sticker[] {
+    const escaped = query.replace(/[%_]/g, '\\$&');
     const rows = this.db
-      .prepare('SELECT * FROM stickers WHERE name LIKE ?')
-      .all(`%${query}%`) as StickerRow[];
+      .prepare("SELECT * FROM stickers WHERE name LIKE ? ESCAPE '\\'")
+      .all(`%${escaped}%`) as StickerRow[];
     return rows.map((row) => this.toEntity(row));
   }
 

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import Database from 'better-sqlite3';
 import { SQLiteStickerRepository } from '../../../src/infrastructure/persistence/sqlite-sticker-repository';
 import { Sticker } from '../../../src/domain/entities/sticker';
@@ -20,6 +20,10 @@ describe('SQLiteStickerRepository', () => {
   beforeEach(() => {
     db = new Database(':memory:');
     repository = new SQLiteStickerRepository(db);
+  });
+
+  afterEach(() => {
+    db.close();
   });
 
   describe('save', () => {
