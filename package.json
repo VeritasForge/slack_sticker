@@ -13,7 +13,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint src/ tests/",
-    "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'"
+    "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'",
+    "docker:build": "npm run build && docker compose build",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
   },
   "keywords": [],
   "author": "",
